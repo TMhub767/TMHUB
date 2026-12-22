@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM HUB แปลไทย — เว็บลงและอ่านมังงะแปลไทย</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Prompt & Kanit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'Kanit', 'sans-serif'],
+            display: ['Kanit', 'Prompt', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Theme CSS Variables */
+    :root, [data-theme="dark"] {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #131b2e;
+      --bg-card: #1a243b;
+      --bg-glass: rgba(19, 27, 46, 0.85);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --accent-soft: rgba(99, 102, 241, 0.15);
+      --border-color: rgba(148, 163, 184, 0.15);
+      --shadow-color: rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-glass: rgba(255, 255, 255, 0.88);
+      --text-primary: #0f172a;
+      --text-secondary: #64748b;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: rgba(79, 70, 229, 0.1);
+      --border-color: rgba(15, 23, 42, 0.1);
+      --shadow-color: rgba(15, 23, 42, 0.08);
+    }
+
+    [data-theme="purple"] {
+      --bg-primary: #0f0720;
+      --bg-secondary: #1a0d36;
+      --bg-card: #24124a;
+      --bg-glass: rgba(26, 13, 54, 0.88);
+      --text-primary: #faf5ff;
+      --text-secondary: #c4b5fd;
+      --accent: #c084fc;
+      --accent-hover: #a855f7;
+      --accent-soft: rgba(192, 132, 252, 0.18);
+      --border-color: rgba(192, 132, 252, 0.2);
+      --shadow-color: rgba(0, 0, 0, 0.5);
+    }
+
+    [data-theme="ocean"] {
+      --bg-primary: #06141f;
+      --bg-secondary: #0b2234;
+      --bg-card: #103048;
+      --bg-glass: rgba(11, 34, 52, 0.88);
+      --text-primary: #f0f9ff;
+      --text-secondary: #7dd3fc;
+      --accent: #0ea5e9;
+      --accent-hover: #0284c7;
+      --accent-soft: rgba(14, 165, 233, 0.18);
+      --border-color: rgba(56, 189, 248, 0.2);
+      --shadow-color: rgba(0, 0, 0, 0.45);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Prompt', 'Kanit', sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    .no-anim *, .no-anim *::before, .no-anim *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 10px 25px -5px var(--shadow-color);
+    }
+
+    .surface-secondary {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    .surface-glass {
+      background-color: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: #ffffff;
+      transition: all 0.2s ease;
+    }
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .text-accent { color: var(--accent); }
+    .bg-accent-soft { background-color: var(--accent-soft); }
+    .text-muted { color: var(--text-secondary); }
+    .border-themed { border-color: var(--border-color); }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Smooth View & Modal Animations */
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-view { animation: fadeSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-modal { animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* Manga Card Hover */
+    .manga-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .manga-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 18px 30px -10px var(--shadow-color);
+    }
+
+    /* Font size scaling */
+    html.font-sm { font-size: 14px; }
+    html.font-md { font-size: 16px; }
+    html.font-lg { font-size: 18px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 surface-glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Logo -->
+      <button onclick="navigate('home')" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-10 h-10 rounded-xl btn-accent flex items-center justify-center shadow-lg">
+          <i class="fa-solid fa-book-open text-lg"></i>
+        </div>
+        <div class="text-left leading-tight">
+          <span class="font-display font-bold text-lg tracking-wide block">TM HUB</span>
+          <span class="text-[11px] text-accent font-medium block -mt-1" data-i18n="brandSub">แปลไทย</span>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-1">
+        <button onclick="navigate('home')" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium hover:bg-accent-soft transition flex items-center gap-2">
+          <i class="fa-solid fa-house"></i> <span data-i18n="navHome">หน้าแรก</span>
+        </button>
+        <button onclick="handleOpenUpload()" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium hover:bg-accent-soft transition flex items-center gap-2">
+          <i class="fa-solid fa-cloud-arrow-up"></i> <span data-i18n="navUpload">ลงมังงะ</span>
+        </button>
+        <button onclick="openSettingsModal()" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium hover:bg-accent-soft transition flex items-center gap-2">
+          <i class="fa-solid fa-sliders"></i> <span data-i18n="navSettings">ตั้งค่า</span>
+        </button>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2">
+        <button onclick="openSettingsModal()" class="md:hidden w-10 h-10 rounded-xl surface-secondary flex items-center justify-center hover:text-accent transition" aria-label="Settings">
+          <i class="fa-solid fa-sliders"></i>
+        </button>
+        <button onclick="handleOpenUpload()" class="md:hidden w-10 h-10 rounded-xl surface-secondary flex items-center justify-center hover:text-accent transition" aria-label="Upload">
+          <i class="fa-solid fa-plus"></i>
+        </button>
+        <div id="authArea" class="flex items-center gap-2"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ===== VIEW: HOME ===== -->
+    <section id="view-home" class="animate-view space-y-6">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl surface-card p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-accent-soft blur-3xl pointer-events-none"></div>
+        <div class="relative z-10 space-y-2 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-soft text-accent text-xs font-medium">
+            <i class="fa-solid fa-sparkles"></i> <span data-i18n="heroBadge">ชุมชนคนแปลมังงะ</span>
+          </span>
+          <h1 class="font-display text-2xl sm:text-4xl font-bold leading-tight" data-i18n="heroTitle">
+            อ่านและแชร์มังงะแปลไทย ได้ง่ายๆ ที่ TM HUB
+          </h1>
+          <p class="text-muted text-sm sm:text-base" data-i18n="heroDesc">
+            อัปโหลดผลงานแปลจากเครื่องได้โดยตรง อ่านแบบเลื่อนลงสุดสมูส พร้อมปรับแต่งโปรไฟล์และธีมสีได้ตามใจชอบ
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <button onclick="handleOpenUpload()" class="btn-accent px-5 py-2.5 rounded-xl font-medium text-sm flex items-center gap-2 shadow-lg">
+              <i class="fa-solid fa-cloud-arrow-up"></i> <span data-i18n="btnStartUpload">เริ่มลงมังงะเลย</span>
+            </button>
+            <button onclick="document.getElementById('searchInput').focus()" class="surface-secondary px-5 py-2.5 rounded-xl font-medium text-sm hover:border-indigo-400 transition flex items-center gap-2">
+              <i class="fa-solid fa-magnifying-glass"></i> <span data-i18n="btnExplore">ค้นหาเรื่องโปรด</span>
+            </button>
+          </div>
+        </div>
+        <div class="hidden md:flex items-center gap-3 relative z-10 shrink-0">
+          <div class="surface-secondary rounded-2xl p-4 text-center w-28">
+            <div id="statMangaCount" class="font-display text-2xl font-bold text-accent">0</div>
+            <div class="text-xs text-muted mt-1" data-i18n="statManga">เรื่องทั้งหมด</div>
+          </div>
+          <div class="surface-secondary rounded-2xl p-4 text-center w-28">
+            <div id="statUserCount" class="font-display text-2xl font-bold text-accent">0</div>
+            <div class="text-xs text-muted mt-1" data-i18n="statUsers">สมาชิก</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Category Filter Bar -->
+      <div class="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
+        <div class="relative flex-1 max-w-xl">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-muted"></i>
+          <input id="searchInput" type="text" oninput="renderMangaGrid()"
+            placeholder="ค้นหาชื่อเรื่อง, หมวดหมู่ หรือผู้แปล..."
+            data-i18n-placeholder="searchPlaceholder"
+            class="w-full surface-secondary rounded-2xl pl-11 pr-10 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition" />
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-accent p-1">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
+      </div>
+
+      <!-- Manga Grid -->
+      <div id="mangaGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden surface-card rounded-3xl p-10 text-center space-y-3">
+        <div class="w-16 h-16 rounded-2xl bg-accent-soft text-accent flex items-center justify-center mx-auto text-2xl shadow-inner">
+          <i class="fa-solid fa-book-open-reader"></i>
+        </div>
+        <h3 class="font-display text-lg font-bold" data-i18n="emptyTitle">ไม่พบมังงะที่ค้นหา</h3>
+        <p class="text-sm text-muted max-w-md mx-auto" data-i18n="emptyDesc">ลองเปลี่ยนคำค้นหา หมวดหมู่ หรืออัปโหลดเรื่องใหม่ด้วยตัวคุณเอง</p>
+      </div>
+    </section>
+
+    <!-- ===== VIEW: READER ===== -->
+    <section id="view-reader" class="hidden animate-view space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button onclick="navigate('home')" class="surface-secondary px-4 py-2 rounded-xl text-sm hover:border-indigo-400 transition flex items-center gap-2">
+          <i class="fa-solid fa-arrow-left"></i> <span data-i18n="btnBack">กลับหน้าแรก</span>
+        </button>
+        <div id="readerOwnerActions" class="hidden flex items-center gap-2">
+          <button id="readerEditBtn" class="surface-secondary px-4 py-2 rounded-xl text-sm text-accent hover:border-indigo-400 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-pen-to-square"></i> <span data-i18n="btnEdit">แก้ไข</span>
+          </button>
+          <button id="readerDeleteBtn" class="surface-secondary px-4 py-2 rounded-xl text-sm text-rose-400 hover:border-rose-400 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-trash"></i> <span data-i18n="btnDelete">ลบ</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="surface-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row gap-5">
+        <img id="readerCover" src="" alt="Cover" class="w-32 sm:w-40 aspect-[3/4] object-cover rounded-2xl border border-themed shrink-0 mx-auto sm:mx-0" />
+        <div class="space-y-2.5 flex-1">
+          <span id="readerCategory" class="inline-block px-3 py-1 rounded-full bg-accent-soft text-accent text-xs font-medium"></span>
+          <h2 id="readerTitle" class="font-display text-2xl sm:text-3xl font-bold"></h2>
+          <p class="text-xs text-muted flex items-center gap-2">
+            <span><i class="fa-solid fa-user-pen mr-1"></i> <span id="readerTranslator"></span></span>
+            <span>•</span>
+            <span id="readerPageCount"></span>
+          </p>
+          <p id="readerSynopsis" class="text-sm text-muted leading-relaxed pt-1"></p>
+        </div>
+      </div>
+
+      <div class="surface-secondary rounded-2xl p-3 sm:px-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 text-xs sm:text-sm">
+          <span class="text-muted" data-i18n="readerWidth">ความกว้างหน้าอ่าน:</span>
+          <input id="readerWidthSlider" type="range" min="40" max="100" value="75" oninput="updateReaderWidth(this.value)" class="w-28 sm:w-40 accent-indigo-500 cursor-pointer" />
+          <span id="readerWidthLabel" class="font-mono text-accent text-xs">75%</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="setReaderWidth(60)" class="px-2.5 py-1 rounded-lg surface-card text-xs hover:border-indigo-400">60%</button>
+          <button onclick="setReaderWidth(80)" class="px-2.5 py-1 rounded-lg surface-card text-xs hover:border-indigo-400">80%</button>
+          <button onclick="setReaderWidth(100)" class="px-2.5 py-1 rounded-lg surface-card text-xs hover:border-indigo-400">100%</button>
+        </div>
+      </div>
+
+      <div id="readerPagesContainer" class="mx-auto space-y-2 transition-all duration-200" style="max-width: 75%;"></div>
+
+      <div class="text-center pt-4">
+        <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="btn-accent px-6 py-2.5 rounded-xl text-sm font-medium inline-flex items-center gap-2 shadow-lg">
+          <i class="fa-solid fa-arrow-up"></i> <span data-i18n="btnBackTop">กลับขึ้นบนสุด</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== VIEW: PROFILE ===== -->
+    <section id="view-profile" class="hidden animate-view space-y-6">
+      <div class="surface-card rounded-3xl overflow-hidden">
+        <!-- Profile Banner (Supports Image OR Gradient Preset + Direct Quick Upload) -->
+        <div id="profileBannerContainer" class="relative h-44 sm:h-60 bg-gradient-to-r from-indigo-600/60 via-purple-600/50 to-sky-500/50 overflow-hidden">
+          <img id="profileBannerImg" src="" alt="Banner" class="hidden w-full h-full object-cover" />
+          <!-- Direct Quick Banner Upload -->
+          <div class="absolute bottom-3 right-3 flex items-center gap-2">
+            <label for="quickBannerInput" class="cursor-pointer px-3.5 py-2 rounded-xl bg-black/60 hover:bg-black/80 text-white text-xs font-medium backdrop-blur-sm transition flex items-center gap-1.5">
+              <i class="fa-solid fa-image"></i> <span data-i18n="btnChangeBanner">เปลี่ยนพื้นหลัง</span>
+            </label>
+            <input id="quickBannerInput" type="file" accept="image/*" class="hidden" onchange="quickUpdateProfileImage(event, 'banner')" />
+
+            <button onclick="openEditProfileModal()" class="px-3.5 py-2 rounded-xl bg-black/60 hover:bg-black/80 text-white text-xs font-medium backdrop-blur-sm transition flex items-center gap-1.5">
+              <i class="fa-solid fa-pen"></i> <span data-i18n="btnEditProfile">แก้ไขโปรไฟล์</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Profile Header -->
+        <div class="px-5 sm:px-8 pb-6">
+          <div class="flex flex-col sm:flex-row sm:items-end gap-4 -mt-14 relative z-10">
+            <!-- Avatar with Direct Quick Upload Button -->
+            <div class="relative w-28 h-28 shrink-0 group">
+              <img id="profileAvatarImg" src="https://placehold.co/150x150/6366f1/ffffff?text=U" alt="Avatar" class="w-28 h-28 rounded-3xl object-cover border-4 border-[var(--bg-card)] shadow-xl bg-slate-800" />
+              <label for="quickAvatarInput" title="เปลี่ยนรูปโปรไฟล์" class="cursor-pointer absolute inset-0 rounded-3xl bg-black/50 opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-center text-white text-xs font-medium gap-1">
+                <i class="fa-solid fa-camera text-base"></i>
+                <span data-i18n="changePhoto">เปลี่ยนรูป</span>
+              </label>
+              <label for="quickAvatarInput" class="sm:hidden cursor-pointer absolute -bottom-1 -right-1 w-8 h-8 rounded-full btn-accent flex items-center justify-center shadow-lg border-2 border-[var(--bg-card)]">
+                <i class="fa-solid fa-camera text-xs"></i>
+              </label>
+              <input id="quickAvatarInput" type="file" accept="image/*" class="hidden" onchange="quickUpdateProfileImage(event, 'avatar')" />
+            </div>
+
+            <div class="flex-1 space-y-1 pb-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 id="profileDisplayName" class="font-display text-2xl font-bold"></h2>
+                <span id="profileBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-medium text-white"></span>
+              </div>
+              <p id="profileUsername" class="text-xs text-muted"></p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="handleOpenUpload()" class="btn-accent px-4 py-2 rounded-xl text-xs font-medium flex items-center gap-1.5 shadow">
+                <i class="fa-solid fa-plus"></i> <span data-i18n="navUpload">ลงมังงะ</span>
+              </button>
+              <button onclick="handleLogout()" class="surface-secondary px-4 py-2 rounded-xl text-xs text-rose-400 hover:border-rose-400 transition flex items-center gap-1.5">
+                <i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="logout">ออกจากระบบ</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-5 border-t border-themed grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="md:col-span-2">
+              <h3 class="text-xs font-medium text-muted mb-1" data-i18n="bioLabel">คำแนะนำตัว</h3>
+              <p id="profileBio" class="text-sm leading-relaxed"></p>
+            </div>
+            <div>
+              <h3 class="text-xs font-medium text-muted mb-1" data-i18n="socialLabel">ลิงก์ติดต่อ / โซเชียล</h3>
+              <p id="profileSocial" class="text-sm text-accent break-all"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- My Uploads -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display text-lg font-bold" data-i18n="myUploadsTitle">มังงะที่ฉันอัปโหลด</h3>
+          <span id="profileMangaCount" class="text-xs text-muted">0 เรื่อง</span>
+        </div>
+        <div id="profileMangaGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
+        <div id="profileEmptyState" class="hidden surface-secondary rounded-2xl p-8 text-center text-sm text-muted" data-i18n="profileEmpty">
+          คุณยังไม่ได้อัปโหลดมังงะเลย เริ่มลงเรื่องแรกของคุณได้เลย!
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-themed py-6 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center text-xs text-muted space-y-1">
+      <p class="font-medium">TM HUB แปลไทย © 2026 — Single Page Manga Platform</p>
+      <p>ข้อมูลทั้งหมดถูกบีบอัดและบันทึกอย่างปลอดภัยใน LocalStorage ของเบราว์เซอร์คุณ</p>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-card rounded-3xl w-full max-w-md p-6 relative animate-modal">
+      <button onclick="closeModal('authModal')" class="absolute top-4 right-4 w-9 h-9 rounded-xl surface-secondary flex items-center justify-center hover:text-accent">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="flex gap-2 p-1 rounded-2xl surface-secondary mb-6 mr-10">
+        <button id="tabLogin" onclick="switchAuthTab('login')" class="flex-1 py-2 rounded-xl text-sm font-medium transition btn-accent" data-i18n="login">เข้าสู่ระบบ</button>
+        <button id="tabRegister" onclick="switchAuthTab('register')" class="flex-1 py-2 rounded-xl text-sm font-medium transition text-muted hover:text-accent" data-i18n="register">สมัครสมาชิก</button>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1.5" data-i18n="usernameLabel">ชื่อผู้ใช้ (Username)</label>
+          <input id="loginUsername" type="text" required class="w-full surface-secondary rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50" placeholder="tm_admin" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1.5" data-i18n="passwordLabel">รหัสผ่าน</label>
+          <input id="loginPassword" type="password" required class="w-full surface-secondary rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50" placeholder="1234" />
+        </div>
+        <button type="submit" class="w-full btn-accent py-3 rounded-xl font-medium text-sm shadow-lg" data-i18n="login">เข้าสู่ระบบ</button>
+        <p class="text-[11px] text-center text-muted">บัญชีตัวอย่าง: <span class="text-accent font-mono">tm_admin</span> / <span class="text-accent font-mono">1234</span></p>
+      </form>
+
+      <form id="registerForm" onsubmit="handleRegister(event)" class="hidden space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1.5" data-i18n="usernameLabel">ชื่อผู้ใช้ (Username)</label>
+          <input id="regUsername" type="text" required minlength="3" class="w-full surface-secondary rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50" placeholder="อย่างน้อย 3 ตัวอักษร" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1.5" data-i18n="passwordLabel">รหัสผ่าน</label>
+          <input id="regPassword" type="password" required minlength="4" class="w-full surface-secondary rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50" placeholder="อย่างน้อย 4 ตัวอักษร" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1.5" data-i18n="confirmPasswordLabel">ยืนยันรหัสผ่าน</label>
+          <input id="regConfirmPassword" type="password" required minlength="4" class="w-full surface-secondary rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50" placeholder="กรอกรหัสผ่านอีกครั้ง" />
+        </div>
+        <button type="submit" class="w-full btn-accent py-3 rounded-xl font-medium text-sm shadow-lg" data-i18n="register">สมัครสมาชิก</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Upload / Edit Manga Modal -->
+  <div id="uploadModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="surface-card rounded-3xl w-full max-w-xl p-6 relative animate-modal my-auto max-h-[92vh] overflow-y-auto">
+      <button onclick="closeModal('uploadModal')" class="absolute top-4 right-4 w-9 h-9 rounded-xl surface-secondary flex items-center justify-center hover:text-accent">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 id="uploadModalTitle" class="font-display text-xl font-bold mb-1" data-i18n="uploadModalTitle">ลงมังงะเรื่องใหม่</h3>
+      <p class="text-xs text-muted mb-5">ระบบจะบีบอัดรูปภาพอัตโนมัติผ่าน Canvas เพื่อประหยัดพื้นที่ LocalStorage</p>
+
+      <form id="uploadForm" onsubmit="handleSaveManga(event)" class="space-y-4">
+        <input type="hidden" id="editMangaId" value="" />
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1.5">ชื่อเรื่อง *</label>
+          <input id="mangaTitleInput" type="text" required class="w-full surface-secondary rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50" placeholder="เช่น ผู้กล้าแห่งเงา" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1.5">หมวดหมู่ *</label>
+          <select id="mangaCategoryInput" required class="w-full surface-secondary rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
+            <option value="แอคชั่น">แอคชั่น</option>
+            <option value="แฟนตาซี">แฟนตาซี</option>
+            <option value="โรแมนติก">โรแมนติก</option>
+            <option value="คอมเมดี้">คอมเมดี้</option>
+            <option value="ดราม่า">ดราม่า</option>
+            <option value="สยองขวัญ">สยองขวัญ</option>
+            <option value="ชีวิตประจำวัน">ชีวิตประจำวัน</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1.5">เรื่องย่อ *</label>
+          <textarea id="mangaSynopsisInput" rows="3" required class="w-full surface-secondary rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50" placeholder="เล่าเรื่องย่อคร่าวๆ เพื่อดึงดูดผู้อ่าน..."></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1.5">รูปหน้าปก (จากเครื่องโดยตรง)</label>
+          <div class="flex items-center gap-4">
+            <img id="coverPreview" src="https://placehold.co/150x200/1a243b/94a3b8?text=Cover" alt="Cover Preview" class="w-16 h-20 rounded-xl object-cover border border-themed shrink-0" />
+            <input id="mangaCoverInput" type="file" accept="image/*" onchange="previewCover(event)" class="text-xs text-muted file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-medium file:bg-accent-soft file:text-accent hover:file:opacity-80 cursor-pointer w-full" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1.5">อัปโหลดหน้ามังงะ (เลือกได้หลายรูปพร้อมกัน)</label>
+          <input id="mangaPagesInput" type="file" accept="image/*" multiple onchange="previewPages(event)" class="text-xs text-muted file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-medium file:bg-accent-soft file:text-accent hover:file:opacity-80 cursor-pointer w-full" />
+          <div id="pagesPreviewInfo" class="text-xs text-accent mt-2"></div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('uploadModal')" class="surface-secondary px-5 py-2.5 rounded-xl text-sm">ยกเลิก</button>
+          <button type="submit" class="btn-accent px-6 py-2.5 rounded-xl text-sm font-medium shadow-lg flex items-center gap-2">
+            <i class="fa-solid fa-floppy-disk"></i> บันทึกมังงะ
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal (Enhanced with Live Preview, Compression & Preset Gradients) -->
+  <div id="editProfileModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="surface-card rounded-3xl w-full max-w-xl p-6 relative animate-modal my-auto max-h-[92vh] overflow-y-auto">
+      <button onclick="closeModal('editProfileModal')" class="absolute top-4 right-4 w-9 h-9 rounded-xl surface-secondary flex items-center justify-center hover:text-accent z-20">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 class="font-display text-xl font-bold mb-4" data-i18n="editProfileTitle">แก้ไขโปรไฟล์ส่วนตัว</h3>
+
+      <!-- Live Preview Card -->
+      <div class="rounded-2xl overflow-hidden border border-themed mb-5">
+        <div id="modalBannerPreviewBox" class="relative h-28 bg-gradient-to-r from-indigo-600/60 via-purple-600/50 to-sky-500/50">
+          <img id="modalBannerPreviewImg" src="" alt="Banner Preview" class="hidden w-full h-full object-cover" />
+          <div class="absolute top-2 right-2 flex gap-1.5">
+            <label for="editBannerInput" class="cursor-pointer px-2.5 py-1 rounded-lg bg-black/65 hover:bg-black/85 text-white text-[11px] flex items-center gap-1">
+              <i class="fa-solid fa-image"></i> อัปโหลดปก
+            </label>
+            <button type="button" onclick="clearModalBanner()" class="px-2 py-1 rounded-lg bg-rose-600/80 hover:bg-rose-600 text-white text-[11px]" title="ล้างรูปพื้นหลัง">
+              <i class="fa-solid fa-rotate-left"></i>
+            </button>
+          </div>
+          <input id="editBannerInput" type="file" accept="image/*" class="hidden" onchange="handleProfileImageSelect(event, 'banner')" />
+        </div>
+        <div class="px-4 pb-3 surface-secondary flex items-end gap-3 -mt-8 relative z-10">
+          <div class="relative w-16 h-16 shrink-0">
+            <img id="modalAvatarPreviewImg" src="https://placehold.co/150x150/6366f1/ffffff?text=U" alt="Avatar Preview" class="w-16 h-16 rounded-2xl object-cover border-2 border-[var(--bg-secondary)] shadow" />
+            <label for="editAvatarInput" class="cursor-pointer absolute -bottom-1 -right-1 w-6 h-6 rounded-full btn-accent flex items-center justify-center text-[10px] shadow" title="เปลี่ยนรูปโปรไฟล์">
+              <i class="fa-solid fa-camera"></i>
+            </label>
+            <input id="editAvatarInput" type="file" accept="image/*" class="hidden" onchange="handleProfileImageSelect(event, 'avatar')" />
+          </div>
+          <div class="flex-1 flex items-center justify-between gap-2 pb-1">
+            <span class="text-xs text-muted">ตัวอย่างการแสดงผลแบบเรียลไทม์</span>
+            <button type="button" onclick="clearModalAvatar()" class="text-[11px] text-rose-400 hover:underline">คืนค่ารูปโปรไฟล์เดิม</button>
+          </div>
+        </div>
+      </div>
+
+      <form onsubmit="handleSaveProfile(event)" class="space-y-4">
+        <!-- Preset Gradient Banner Colors -->
+        <div>
+          <label class="block text-xs font-medium text-muted mb-2">หรือเลือกสีพื้นหลังโปรไฟล์สำเร็จรูป (Gradient)</label>
+          <div id="bannerGradientPresets" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1.5">ชื่อที่แสดงผล (Display Name) *</label>
+          <input id="editDisplayName" type="text" required class="w-full surface-secondary rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1.5">คำแนะนำตัว (Bio)</label>
+          <textarea id="editBio" rows="2" class="w-full surface-secondary rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1.5">ลิงก์ติดต่อ / โซเชียล (Facebook, X, Discord)</label>
+          <input id="editSocial" type="text" class="w-full surface-secondary rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50" placeholder="เช่น facebook.com/tmhub หรือ @tm_translator" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-muted mb-1.5">ป้ายสถานะ</label>
+            <input id="editBadgeText" type="text" class="w-full surface-secondary rounded-xl px-3 py-2 text-sm" placeholder="เช่น นักแปลมือทอง" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-muted mb-1.5">สีป้ายสถานะ</label>
+            <input id="editBadgeColor" type="color" class="w-full h-10 rounded-xl surface-secondary p-1 cursor-pointer" />
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('editProfileModal')" class="surface-secondary px-5 py-2.5 rounded-xl text-sm">ยกเลิก</button>
+          <button type="submit" class="btn-accent px-6 py-2.5 rounded-xl text-sm font-medium shadow-lg flex items-center gap-2">
+            <i class="fa-solid fa-floppy-disk"></i> บันทึกโปรไฟล์
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-card rounded-3xl w-full max-w-md p-6 relative animate-modal space-y-5">
+      <button onclick="closeModal('settingsModal')" class="absolute top-4 right-4 w-9 h-9 rounded-xl surface-secondary flex items-center justify-center hover:text-accent">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 class="font-display text-xl font-bold flex items-center gap-2">
+        <i class="fa-solid fa-sliders text-accent"></i> <span data-i18n="settingsTitle">ตั้งค่าเว็บไซต์</span>
+      </h3>
+
+      <div class="space-y-2">
+        <label class="text-xs font-medium text-muted block" data-i18n="themeLabel">โทนสี / ธีม</label>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="setTheme('dark')" class="surface-secondary p-3 rounded-2xl text-sm flex items-center gap-2 hover:border-indigo-400 transition">
+            <span class="w-4 h-4 rounded-full bg-indigo-500"></span> Dark Mode
+          </button>
+          <button onclick="setTheme('light')" class="surface-secondary p-3 rounded-2xl text-sm flex items-center gap-2 hover:border-indigo-400 transition">
+            <span class="w-4 h-4 rounded-full bg-slate-200 border"></span> Light Mode
+          </button>
+          <button onclick="setTheme('purple')" class="surface-secondary p-3 rounded-2xl text-sm flex items-center gap-2 hover:border-purple-400 transition">
+            <span class="w-4 h-4 rounded-full bg-purple-400"></span> Cyber Purple
+          </button>
+          <button onclick="setTheme('ocean')" class="surface-secondary p-3 rounded-2xl text-sm flex items-center gap-2 hover:border-sky-400 transition">
+            <span class="w-4 h-4 rounded-full bg-sky-400"></span> Ocean Blue
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <label class="text-xs font-medium text-muted block" data-i18n="langLabel">ภาษา (Language)</label>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="setLanguage('th')" class="surface-secondary p-2.5 rounded-xl text-sm hover:border-indigo-400 transition">🇹🇭 ภาษาไทย</button>
+          <button onclick="setLanguage('en')" class="surface-secondary p-2.5 rounded-xl text-sm hover:border-indigo-400 transition">🇬🇧 English</button>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <label class="text-xs font-medium text-muted block" data-i18n="fontSizeLabel">ขนาดตัวอักษร</label>
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="setFontSize('sm')" class="surface-secondary p-2 rounded-xl text-xs hover:border-indigo-400">เล็ก</button>
+          <button onclick="setFontSize('md')" class="surface-secondary p-2 rounded-xl text-sm hover:border-indigo-400">ปกติ</button>
+          <button onclick="setFontSize('lg')" class="surface-secondary p-2 rounded-xl text-base hover:border-indigo-400">ใหญ่</button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-2 border-t border-themed">
+        <span class="text-sm" data-i18n="animLabel">เอฟเฟกต์แอนิเมชัน</span>
+        <button id="animToggleBtn" onclick="toggleAnimations()" class="w-12 h-7 rounded-full btn-accent p-1 flex items-center transition justify-end">
+          <span class="w-5 h-5 rounded-full bg-white shadow"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    const KEYS = {
+      USERS: 'tmhub_users_v1',
+      CURRENT_USER: 'tmhub_current_user_v1',
+      MANGA: 'tmhub_manga_v1',
+      SETTINGS: 'tmhub_settings_v1'
+    };
+
+    const BANNER_GRADIENTS = [
+      'linear-gradient(135deg, #4f46e5, #9333ea, #0ea5e9)',
+      'linear-gradient(135deg, #ec4899, #8b5cf6)',
+      'linear-gradient(135deg, #10b981, #0ea5e9)',
+      'linear-gradient(135deg, #f59e0b, #ef4444)',
+      'linear-gradient(135deg, #0f172a, #334155)',
+      'linear-gradient(135deg, #14b8a6, #6366f1)'
+    ];
+
+    const I18N = {
+      th: {
+        brandSub: 'แปลไทย',
+        navHome: 'หน้าแรก',
+        navUpload: 'ลงมังงะ',
+        navSettings: 'ตั้งค่า',
+        login: 'เข้าสู่ระบบ',
+        register: 'สมัครสมาชิก',
+        logout: 'ออกจากระบบ',
+        heroBadge: 'ชุมชนคนแปลมังงะ',
+        heroTitle: 'อ่านและแชร์มังงะแปลไทย ได้ง่ายๆ ที่ TM HUB',
+        heroDesc: 'อัปโหลดผลงานแปลจากเครื่องได้โดยตรง อ่านแบบเลื่อนลงสุดสมูส พร้อมปรับแต่งโปรไฟล์และธีมสีได้ตามใจชอบ',
+        btnStartUpload: 'เริ่มลงมังงะเลย',
+        btnExplore: 'ค้นหาเรื่องโปรด',
+        statManga: 'เรื่องทั้งหมด',
+        statUsers: 'สมาชิก',
+        searchPlaceholder: 'ค้นหาชื่อเรื่อง, หมวดหมู่ หรือผู้แปล...',
+        emptyTitle: 'ไม่พบมังงะที่ค้นหา',
+        emptyDesc: 'ลองเปลี่ยนคำค้นหา หมวดหมู่ หรืออัปโหลดเรื่องใหม่ด้วยตัวคุณเอง',
+        btnBack: 'กลับหน้าแรก',
+        btnEdit: 'แก้ไข',
+        btnDelete: 'ลบ',
+        readerWidth: 'ความกว้างหน้าอ่าน:',
+        btnBackTop: 'กลับขึ้นบนสุด',
+        btnEditProfile: 'แก้ไขโปรไฟล์',
+        btnChangeBanner: 'เปลี่ยนพื้นหลัง',
+        changePhoto: 'เปลี่ยนรูป',
+        editProfileTitle: 'แก้ไขโปรไฟล์ส่วนตัว',
+        bioLabel: 'คำแนะนำตัว',
+        socialLabel: 'ลิงก์ติดต่อ / โซเชียล',
+        myUploadsTitle: 'มังงะที่ฉันอัปโหลด',
+        profileEmpty: 'คุณยังไม่ได้อัปโหลดมังงะเลย เริ่มลงเรื่องแรกของคุณได้เลย!',
+        settingsTitle: 'ตั้งค่าเว็บไซต์',
+        themeLabel: 'โทนสี / ธีม',
+        langLabel: 'ภาษา (Language)',
+        fontSizeLabel: 'ขนาดตัวอักษร',
+        animLabel: 'เอฟเฟกต์แอนิเมชัน'
+      },
+      en: {
+        brandSub: 'THAI HUB',
+        navHome: 'Home',
+        navUpload: 'Upload',
+        navSettings: 'Settings',
+        login: 'Login',
+        register: 'Sign Up',
+        logout: 'Logout',
+        heroBadge: 'Manga Translator Community',
+        heroTitle: 'Read & Share Thai Manga Easily at TM HUB',
+        heroDesc: 'Upload chapters directly from your device, enjoy smooth Webtoon reading, and customize your profile & theme.',
+        btnStartUpload: 'Start Uploading',
+        btnExplore: 'Explore Manga',
+        statManga: 'Total Series',
+        statUsers: 'Members',
+        searchPlaceholder: 'Search title, genre, or translator...',
+        emptyTitle: 'No manga found',
+        emptyDesc: 'Try another keyword, genre, or upload your own translation.',
+        btnBack: 'Back Home',
+        btnEdit: 'Edit',
+        btnDelete: 'Delete',
+        readerWidth: 'Reader Width:',
+        btnBackTop: 'Back to Top',
+        btnEditProfile: 'Edit Profile',
+        btnChangeBanner: 'Change Banner',
+        changePhoto: 'Change',
+        editProfileTitle: 'Edit Profile',
+        bioLabel: 'Bio',
+        socialLabel: 'Social / Contact',
+        myUploadsTitle: 'My Uploaded Manga',
+        profileEmpty: 'You have not uploaded any manga yet. Start sharing now!',
+        settingsTitle: 'Site Settings',
+        themeLabel: 'Theme Color',
+        langLabel: 'Language',
+        fontSizeLabel: 'Font Size',
+        animLabel: 'Smooth Animations'
+      }
+    };
+
+    const CATEGORY_LABELS = {
+      'ทั้งหมด': { th: 'ทั้งหมด', en: 'All' },
+      'แอคชั่น': { th: 'แอคชั่น', en: 'Action' },
+      'แฟนตาซี': { th: 'แฟนตาซี', en: 'Fantasy' },
+      'โรแมนติก': { th: 'โรแมนติก', en: 'Romance' },
+      'คอมเมดี้': { th: 'คอมเมดี้', en: 'Comedy' },
+      'ดราม่า': { th: 'ดราม่า', en: 'Drama' },
+      'สยองขวัญ': { th: 'สยองขวัญ', en: 'Horror' },
+      'ชีวิตประจำวัน': { th: 'ชีวิตประจำวัน', en: 'Slice of Life' }
+    };
+    const CATEGORIES = Object.keys(CATEGORY_LABELS);
+
+    let users = [];
+    let currentUser = null;
+    let mangas = [];
+    let activeCategory = 'ทั้งหมด';
+    let settings = { theme: 'dark', lang: 'th', fontSize: 'md', animations: true };
+
+    let tempCoverBase64 = '';
+    let tempPagesBase64 = [];
+    let tempProfileAvatar = '';
+    let tempProfileBanner = '';
+    let tempBannerGradient = BANNER_GRADIENTS[0];
+
+    const SAMPLE_MANGAS = [
+      {
+        id: 'sample-1',
+        title: 'อัศวินเงาแห่งมิติมืด',
+        category: 'แอคชั่น',
+        synopsis: 'เรื่องราวของนักรบหนุ่มผู้สูญเสียความทรงจำและได้รับพลังควบคุมเงา เขาต้องต่อสู้กับมอนสเตอร์จากต่างมิติเพื่อปกป้องโลกมนุษย์',
+        cover: 'https://placehold.co/400x560/1e1b4b/818cf8?text=Shadow+Knight',
+        pages: [
+          'https://placehold.co/800x1150/0f172a/818cf8?text=Chapter+1+-+Page+1',
+          'https://placehold.co/800x1150/1e293b/a5b4fc?text=Chapter+1+-+Page+2',
+          'https://placehold.co/800x1150/0f172a/818cf8?text=Chapter+1+-+Page+3'
+        ],
+        translator: 'tm_admin',
+        createdAt: Date.now() - 86400000 * 3
+      },
+      {
+        id: 'sample-2',
+        title: 'บันทึกเวทมนตร์ของแม่มดฝึกหัด',
+        category: 'แฟนตาซี',
+        synopsis: 'แม่มดน้อยจอมซุ่มซ่ามที่สอบตกวิชาปรุงยามา 3 ปีซ้อน กลับบังเอิญค้นพบตำราเวทมนตร์โบราณที่สาบสูญ',
+        cover: 'https://placehold.co/400x560/3b0764/d8b4fe?text=Magic+Diary',
+        pages: [
+          'https://placehold.co/800x1150/2e1065/e9d5ff?text=Magic+Diary+-+Page+1',
+          'https://placehold.co/800x1150/3b0764/d8b4fe?text=Magic+Diary+-+Page+2'
+        ],
+        translator: 'tm_admin',
+        createdAt: Date.now() - 86400000 * 2
+      },
+      {
+        id: 'sample-3',
+        title: 'รักวุ่นๆ ของรุ่นพี่สุดเย็นชา',
+        category: 'โรแมนติก',
+        synopsis: 'เมื่อนักเรียนใหม่จอมเปิ่นต้องมารับหน้าที่ผู้ช่วยประธานนักเรียนสุดเนี๊ยบ ความใกล้ชิดจึงค่อยๆ เปลี่ยนเป็นความรู้สึกพิเศษ',
+        cover: 'https://placehold.co/400x560/831843/f9a8d4?text=Cold+Senpai',
+        pages: [
+          'https://placehold.co/800x1150/500724/fbcfe8?text=Love+Story+-+Page+1',
+          'https://placehold.co/800x1150/831843/f9a8d4?text=Love+Story+-+Page+2'
+        ],
+        translator: 'tm_admin',
+        createdAt: Date.now() - 86400000
+      }
+    ];
+
+    // ---------- IMAGE COMPRESSION VIA CANVAS ----------
+    function compressImage(file, maxWidth = 800, quality = 0.75) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('ไม่สามารถอ่านไฟล์ได้'));
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('ไฟล์ไม่ใช่รูปภาพที่ถูกต้อง'));
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-indigo-600 text-white'
+      };
+      el.className = `${colors[type] || colors.info} px-4 py-3 rounded-2xl shadow-xl text-sm font-medium pointer-events-auto animate-modal flex items-center gap-2`;
+      el.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info'}"></i><span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 250);
+      }, 2800);
+    }
+
+    function getCategoryLabel(catKey) {
+      return CATEGORY_LABELS[catKey]?.[settings.lang] || catKey;
+    }
+
+    function updateCategorySelectLabels() {
+      const select = document.getElementById('mangaCategoryInput');
+      if (!select) return;
+      Array.from(select.options).forEach(opt => {
+        opt.textContent = getCategoryLabel(opt.value);
+      });
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function navigate(viewName) {
+      ['home', 'reader', 'profile'].forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== viewName);
+      });
+      if (viewName === 'home') renderMangaGrid();
+      if (viewName === 'profile') renderProfile();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateStats() {
+      const mEl = document.getElementById('statMangaCount');
+      const uEl = document.getElementById('statUserCount');
+      if (mEl) mEl.textContent = mangas.length;
+      if (uEl) uEl.textContent = users.length;
+    }
+
+    function saveUsersToStorage() {
+      localStorage.setItem(KEYS.USERS, JSON.stringify(users));
+    }
+
+    function initData() {
+      const savedSettings = localStorage.getItem(KEYS.SETTINGS);
+      if (savedSettings) settings = { ...settings, ...JSON.parse(savedSettings) };
+      applySettings();
+
+      const savedUsers = localStorage.getItem(KEYS.USERS);
+      if (savedUsers) {
+        users = JSON.parse(savedUsers);
+      } else {
+        users = [{
+          username: 'tm_admin',
+          password: '1234',
+          displayName: 'TM Admin',
+          bio: 'ผู้ดูแลและนักแปลประจำ TM HUB แปลไทย ยินดีต้อนรับทุกคนครับ!',
+          social: 'facebook.com/tmhub',
+          avatar: 'https://placehold.co/150x150/6366f1/ffffff?text=TM',
+          banner: '',
+          bannerGradient: BANNER_GRADIENTS[0],
+          badgeText: 'แอดมิน',
+          badgeColor: '#6366f1'
+        }];
+        saveUsersToStorage();
+      }
+
+      const savedCurrent = localStorage.getItem(KEYS.CURRENT_USER);
+      if (savedCurrent) {
+        currentUser = users.find(u => u.username === savedCurrent) || null;
+      }
+
+      const savedMangas = localStorage.getItem(KEYS.MANGA);
+      if (savedMangas) {
+        const parsed = JSON.parse(savedMangas);
+        mangas = parsed.length ? parsed : [...SAMPLE_MANGAS];
+      } else {
+        mangas = [...SAMPLE_MANGAS];
+      }
+      localStorage.setItem(KEYS.MANGA, JSON.stringify(mangas));
+    }
+
+    // ---------- AUTH ----------
+    function renderAuthArea() {
+      const area = document.getElementById('authArea');
+      const dict = I18N[settings.lang] || I18N.th;
+      if (currentUser) {
+        area.innerHTML = `
+          <button onclick="navigate('profile')" class="flex items-center gap-2 surface-secondary pl-1.5 pr-3 py-1 rounded-2xl hover:border-indigo-400 transition">
+            <img id="navAvatarImg" src="${currentUser.avatar}" alt="Avatar" class="w-8 h-8 rounded-xl object-cover" />
+            <span class="hidden sm:inline text-xs font-medium max-w-[100px] truncate">${currentUser.displayName}</span>
+          </button>
+        `;
+      } else {
+        area.innerHTML = `
+          <button onclick="openAuthModal('login')" class="surface-secondary px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium hover:border-indigo-400 transition">${dict.login}</button>
+          <button onclick="openAuthModal('register')" class="hidden sm:inline-flex btn-accent px-4 py-2 rounded-xl text-sm font-medium shadow">${dict.register}</button>
+        `;
+      }
+    }
+
+    function openAuthModal(tab = 'login') {
+      switchAuthTab(tab);
+      openModal('authModal');
+    }
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+      document.getElementById('registerForm').classList.toggle('hidden', isLogin);
+      document.getElementById('tabLogin').className = `flex-1 py-2 rounded-xl text-sm font-medium transition ${isLogin ? 'btn-accent' : 'text-muted hover:text-accent'}`;
+      document.getElementById('tabRegister').className = `flex-1 py-2 rounded-xl text-sm font-medium transition ${!isLogin ? 'btn-accent' : 'text-muted hover:text-accent'}`;
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById('loginUsername').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const found = users.find(u => u.username === username && u.password === password);
+      if (!found) return showToast('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง', 'error');
+      currentUser = found;
+      localStorage.setItem(KEYS.CURRENT_USER, username);
+      closeModal('authModal');
+      renderAuthArea();
+      showToast(`ยินดีต้อนรับ ${found.displayName}!`, 'success');
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const username = document.getElementById('regUsername').value.trim();
+      const password = document.getElementById('regPassword').value;
+      const confirm = document.getElementById('regConfirmPassword').value;
+      if (password !== confirm) return showToast('รหัสผ่านยืนยันไม่ตรงกัน', 'error');
+      if (users.some(u => u.username === username)) return showToast('ชื่อผู้ใช้นี้ถูกใช้ไปแล้ว', 'error');
+
+      const newUser = {
+        username,
+        password,
+        displayName: username,
+        bio: 'นักแปลหน้าใหม่แห่ง TM HUB',
+        social: '',
+        avatar: `https://placehold.co/150x150/6366f1/ffffff?text=${encodeURIComponent(username.charAt(0).toUpperCase())}`,
+        banner: '',
+        bannerGradient: BANNER_GRADIENTS[0],
+        badgeText: 'สมาชิก',
+        badgeColor: '#6366f1'
+      };
+      users.push(newUser);
+      saveUsersToStorage();
+      currentUser = newUser;
+      localStorage.setItem(KEYS.CURRENT_USER, username);
+      closeModal('authModal');
+      renderAuthArea();
+      updateStats();
+      showToast('สมัครสมาชิกสำเร็จ!', 'success');
+    }
+
+    function handleLogout() {
+      currentUser = null;
+      localStorage.removeItem(KEYS.CURRENT_USER);
+      renderAuthArea();
+      navigate('home');
+      showToast('ออกจากระบบเรียบร้อยแล้ว', 'info');
+    }
+
+    // ---------- MANGA UPLOAD / EDIT / DELETE ----------
+    function handleOpenUpload(mangaId = null) {
+      if (!currentUser) {
+        showToast('กรุณาเข้าสู่ระบบก่อนลงมังงะ', 'info');
+        return openAuthModal('login');
+      }
+      document.getElementById('uploadForm').reset();
+      document.getElementById('editMangaId').value = '';
+      document.getElementById('pagesPreviewInfo').textContent = '';
+      tempCoverBase64 = '';
+      tempPagesBase64 = [];
+
+      if (mangaId) {
+        const m = mangas.find(x => x.id === mangaId);
+        if (!m) return;
+        document.getElementById('uploadModalTitle').textContent = 'แก้ไขข้อมูลมังงะ';
+        document.getElementById('editMangaId').value = m.id;
+        document.getElementById('mangaTitleInput').value = m.title;
+        document.getElementById('mangaCategoryInput').value = m.category;
+        document.getElementById('mangaSynopsisInput').value = m.synopsis;
+        document.getElementById('coverPreview').src = m.cover;
+        tempCoverBase64 = m.cover;
+        tempPagesBase64 = m.pages || [];
+        document.getElementById('pagesPreviewInfo').textContent = `มีอยู่แล้ว ${tempPagesBase64.length} หน้า (อัปโหลดใหม่หากต้องการเปลี่ยน)`;
+      } else {
+        document.getElementById('uploadModalTitle').textContent = 'ลงมังงะเรื่องใหม่';
+        document.getElementById('coverPreview').src = 'https://placehold.co/150x200/1a243b/94a3b8?text=Cover';
+      }
+      openModal('uploadModal');
+    }
+
+    async function previewCover(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        tempCoverBase64 = await compressImage(file, 500, 0.78);
+        document.getElementById('coverPreview').src = tempCoverBase64;
+      } catch (err) {
+        showToast('ไม่สามารถโหลดรูปหน้าปกได้', 'error');
+      }
+    }
+
+    async function previewPages(e) {
+      const files = Array.from(e.target.files);
+      if (!files.length) return;
+      tempPagesBase64 = [];
+      try {
+        for (const f of files) {
+          tempPagesBase64.push(await compressImage(f, 800, 0.72));
+        }
+        document.getElementById('pagesPreviewInfo').textContent = `เลือกและบีบอัดแล้ว ${tempPagesBase64.length} รูป พร้อมอัปโหลด`;
+      } catch (err) {
+        showToast('เกิดข้อผิดพลาดขณะประมวลผลรูปภาพ', 'error');
+      }
+    }
+
+    function handleSaveManga(e) {
+      e.preventDefault();
+      if (!currentUser) return showToast('กรุณาเข้าสู่ระบบก่อน', 'error');
+
+      const id = document.getElementById('editMangaId').value;
+      const title = document.getElementById('mangaTitleInput').value.trim();
+      const category = document.getElementById('mangaCategoryInput').value;
+      const synopsis = document.getElementById('mangaSynopsisInput').value.trim();
+      const cover = tempCoverBase64 || 'https://placehold.co/400x560/1a243b/94a3b8?text=No+Cover';
+      const pages = tempPagesBase64.length ? tempPagesBase64 : [cover];
+
+      try {
+        if (id) {
+          const idx = mangas.findIndex(m => m.id === id);
+          if (idx !== -1) mangas[idx] = { ...mangas[idx], title, category, synopsis, cover, pages };
+          localStorage.setItem(KEYS.MANGA, JSON.stringify(mangas));
+          showToast('แก้ไขข้อมูลมังงะสำเร็จ!', 'success');
+        } else {
+          mangas.unshift({
+            id: 'manga-' + Date.now(),
+            title, category, synopsis, cover, pages,
+            translator: currentUser.username,
+            createdAt: Date.now()
+          });
+          localStorage.setItem(KEYS.MANGA, JSON.stringify(mangas));
+          showToast('ลงมังงะเรื่องใหม่สำเร็จ!', 'success');
+        }
+        closeModal('uploadModal');
+        renderMangaGrid();
+        if (!document.getElementById('view-reader').classList.contains('hidden') && id) openReader(id);
+      } catch (err) {
+        showToast('พื้นที่ LocalStorage เต็ม กรุณาลดจำนวนหรือขนาดรูปภาพ', 'error');
+      }
+    }
+
+    function handleDeleteManga(id) {
+      mangas = mangas.filter(m => m.id !== id);
+      localStorage.setItem(KEYS.MANGA, JSON.stringify(mangas));
+      showToast('ลบมังงะเรียบร้อยแล้ว', 'info');
+      navigate('home');
+    }
+
+    // ---------- HOME & SEARCH ----------
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategoryFilters();
+      renderMangaGrid();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      renderMangaGrid();
+    }
+
+    function renderCategoryFilters() {
+      const container = document.getElementById('categoryFilters');
+      container.innerHTML = CATEGORIES.map(cat => `
+        <button onclick="selectCategory('${cat}')"
+          class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-medium whitespace-nowrap transition ${activeCategory === cat ? 'btn-accent shadow-md' : 'surface-secondary hover:border-indigo-400'}">
+          ${getCategoryLabel(cat)}
+        </button>
+      `).join('');
+    }
+
+    function renderMangaGrid() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !q);
+
+      const filtered = mangas.filter(m => {
+        const matchCat = activeCategory === 'ทั้งหมด' || m.category === activeCategory;
+        const matchQ = !q || m.title.toLowerCase().includes(q) || m.category.toLowerCase().includes(q) || m.translator.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const grid = document.getElementById('mangaGrid');
+      const empty = document.getElementById('emptyState');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        updateStats();
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(m => `
+        <article onclick="openReader('${m.id}')" class="manga-card surface-card rounded-2xl overflow-hidden cursor-pointer flex flex-col">
+          <div class="relative aspect-[3/4] overflow-hidden bg-slate-900">
+            <img src="${m.cover}" alt="${m.title}" class="w-full h-full object-cover transition duration-300 hover:scale-105"
+              onerror="this.src='https://placehold.co/300x400/1a243b/94a3b8?text=No+Cover'" />
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-black/65 backdrop-blur-sm text-white text-[10px] font-medium">
+              ${getCategoryLabel(m.category)}
+            </span>
+          </div>
+          <div class="p-3 space-y-1 flex-1 flex flex-col justify-between">
+            <h3 class="font-display font-semibold text-sm line-clamp-2 leading-snug">${m.title}</h3>
+            <p class="text-[11px] text-muted flex items-center justify-between pt-1">
+              <span class="truncate"><i class="fa-solid fa-user-pen mr-1"></i>${m.translator}</span>
+              <span class="shrink-0">${m.pages ? m.pages.length : 0} หน้า</span>
+            </p>
+          </div>
+        </article>
+      `).join('');
+      updateStats();
+    }
+
+    // ---------- READER ----------
+    function openReader(id) {
+      const m = mangas.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById('readerCover').src = m.cover;
+      document.getElementById('readerCategory').textContent = getCategoryLabel(m.category);
+      document.getElementById('readerTitle').textContent = m.title;
+      document.getElementById('readerTranslator').textContent = m.translator;
+      document.getElementById('readerPageCount').textContent = `${m.pages ? m.pages.length : 0} หน้า`;
+      document.getElementById('readerSynopsis').textContent = m.synopsis;
+
+      const ownerActions = document.getElementById('readerOwnerActions');
+      const isOwner = currentUser && currentUser.username === m.translator;
+      ownerActions.classList.toggle('hidden', !isOwner);
+      if (isOwner) {
+        document.getElementById('readerEditBtn').onclick = () => handleOpenUpload(m.id);
+        document.getElementById('readerDeleteBtn').onclick = () => handleDeleteManga(m.id);
+      }
+
+      const pagesContainer = document.getElementById('readerPagesContainer');
+      pagesContainer.innerHTML = (m.pages || []).map((p, idx) => `
+        <img src="${p}" alt="Page ${idx + 1}" class="w-full rounded-xl shadow-lg block bg-slate-900" loading="lazy" />
+      `).join('');
+
+      navigate('reader');
+    }
+
+    function updateReaderWidth(val) {
+      document.getElementById('readerPagesContainer').style.maxWidth = val + '%';
+      document.getElementById('readerWidthLabel').textContent = val + '%';
+    }
+
+    function setReaderWidth(val) {
+      document.getElementById('readerWidthSlider').value = val;
+      updateReaderWidth(val);
+    }
+
+    // ---------- PROFILE & FIXED AVATAR / BANNER UPLOAD ----------
+    function renderProfile() {
+      if (!currentUser) return navigate('home');
+      document.getElementById('profileDisplayName').textContent = currentUser.displayName;
+      document.getElementById('profileUsername').textContent = '@' + currentUser.username;
+      document.getElementById('profileBio').textContent = currentUser.bio || 'ยังไม่มีคำแนะนำตัว';
+      document.getElementById('profileSocial').textContent = currentUser.social || '-';
+      document.getElementById('profileAvatarImg').src = currentUser.avatar;
+
+      const badge = document.getElementById('profileBadge');
+      badge.textContent = currentUser.badgeText || 'สมาชิก';
+      badge.style.backgroundColor = currentUser.badgeColor || '#6366f1';
+
+      const bannerBox = document.getElementById('profileBannerContainer');
+      const bannerImg = document.getElementById('profileBannerImg');
+      bannerBox.style.background = currentUser.bannerGradient || BANNER_GRADIENTS[0];
+      if (currentUser.banner) {
+        bannerImg.src = currentUser.banner;
+        bannerImg.classList.remove('hidden');
+      } else {
+        bannerImg.classList.add('hidden');
+      }
+
+      const myMangas = mangas.filter(m => m.translator === currentUser.username);
+      document.getElementById('profileMangaCount').textContent = `${myMangas.length} เรื่อง`;
+      const grid = document.getElementById('profileMangaGrid');
+      const empty = document.getElementById('profileEmptyState');
+
+      if (myMangas.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        grid.innerHTML = myMangas.map(m => `
+          <article onclick="openReader('${m.id}')" class="manga-card surface-card rounded-2xl overflow-hidden cursor-pointer">
+            <img src="${m.cover}" alt="${m.title}" class="w-full aspect-[3/4] object-cover" />
+            <div class="p-3">
+              <h4 class="font-display font-semibold text-sm truncate">${m.title}</h4>
+              <p class="text-[11px] text-muted">${getCategoryLabel(m.category)}</p>
+            </div>
+          </article>
+        `).join('');
+      }
+    }
+
+    // Quick update directly from the Profile Page
+    async function quickUpdateProfileImage(e, type) {
+      const file = e.target.files[0];
+      if (!file || !currentUser) return;
+      try {
+        const compressed = type === 'avatar'
+          ? await compressImage(file, 400, 0.78)
+          : await compressImage(file, 1200, 0.72);
+
+        if (type === 'avatar') currentUser.avatar = compressed;
+        if (type === 'banner') currentUser.banner = compressed;
+
+        const idx = users.findIndex(u => u.username === currentUser.username);
+        if (idx !== -1) users[idx] = currentUser;
+
+        saveUsersToStorage();
+        renderProfile();
+        renderAuthArea();
+        showToast(type === 'avatar' ? 'อัปเดตรูปโปรไฟล์สำเร็จ!' : 'อัปเดตพื้นหลังโปรไฟล์สำเร็จ!', 'success');
+      } catch (err) {
+        if (err.name === 'QuotaExceededError') {
+          showToast('พื้นที่ LocalStorage เต็ม กรุณาเลือกรูปที่เล็กลง', 'error');
+        } else {
+          showToast('ไม่สามารถอัปโหลดรูปภาพได้', 'error');
+        }
+      } finally {
+        e.target.value = '';
+      }
+    }
+
+    function renderBannerGradientPresets() {
+      const box = document.getElementById('bannerGradientPresets');
+      box.innerHTML = BANNER_GRADIENTS.map(grad => `
+        <button type="button" onclick="selectBannerGradient('${grad}')"
+          class="w-10 h-10 rounded-xl border-2 transition ${!tempProfileBanner && tempBannerGradient === grad ? 'border-white scale-110 shadow-lg' : 'border-transparent hover:scale-105'}"
+          style="background: ${grad};" title="ใช้สีพื้นหลังนี้">
+        </button>
+      `).join('');
+    }
+
+    function selectBannerGradient(grad) {
+      tempBannerGradient = grad;
+      tempProfileBanner = ''; // Clear custom image to show gradient
+      updateModalLivePreview();
+      renderBannerGradientPresets();
+    }
+
+    function clearModalBanner() {
+      tempProfileBanner = '';
+      document.getElementById('editBannerInput').value = '';
+      updateModalLivePreview();
+      renderBannerGradientPresets();
+    }
+
+    function clearModalAvatar() {
+      if (!currentUser) return;
+      tempProfileAvatar = `https://placehold.co/150x150/6366f1/ffffff?text=${encodeURIComponent(currentUser.displayName.charAt(0).toUpperCase())}`;
+      document.getElementById('editAvatarInput').value = '';
+      updateModalLivePreview();
+    }
+
+    function updateModalLivePreview() {
+      document.getElementById('modalAvatarPreviewImg').src = tempProfileAvatar;
+      const box = document.getElementById('modalBannerPreviewBox');
+      const img = document.getElementById('modalBannerPreviewImg');
+      box.style.background = tempBannerGradient || BANNER_GRADIENTS[0];
+      if (tempProfileBanner) {
+        img.src = tempProfileBanner;
+        img.classList.remove('hidden');
+      } else {
+        img.classList.add('hidden');
+      }
+    }
+
+    function openEditProfileModal() {
+      if (!currentUser) return;
+      tempProfileAvatar = currentUser.avatar;
+      tempProfileBanner = currentUser.banner || '';
+      tempBannerGradient = currentUser.bannerGradient || BANNER_GRADIENTS[0];
+
+      document.getElementById('editDisplayName').value = currentUser.displayName;
+      document.getElementById('editBio').value = currentUser.bio || '';
+      document.getElementById('editSocial').value = currentUser.social || '';
+      document.getElementById('editBadgeText').value = currentUser.badgeText || 'สมาชิก';
+      document.getElementById('editBadgeColor').value = currentUser.badgeColor || '#6366f1';
+
+      updateModalLivePreview();
+      renderBannerGradientPresets();
+      openModal('editProfileModal');
+    }
+
+    async function handleProfileImageSelect(e, type) {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        if (type === 'avatar') {
+          tempProfileAvatar = await compressImage(file, 400, 0.78);
+        } else {
+          tempProfileBanner = await compressImage(file, 1200, 0.72);
+        }
+        updateModalLivePreview();
+        renderBannerGradientPresets();
+        showToast('โหลดตัวอย่างรูปภาพแล้ว กด "บันทึกโปรไฟล์" เพื่อยืนยัน', 'info');
+      } catch (err) {
+        showToast('ไม่สามารถประมวลผลรูปภาพได้', 'error');
+      } finally {
+        e.target.value = '';
+      }
+    }
+
+    function handleSaveProfile(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      currentUser.displayName = document.getElementById('editDisplayName').value.trim();
+      currentUser.bio = document.getElementById('editBio').value.trim();
+      currentUser.social = document.getElementById('editSocial').value.trim();
+      currentUser.badgeText = document.getElementById('editBadgeText').value.trim() || 'สมาชิก';
+      currentUser.badgeColor = document.getElementById('editBadgeColor').value;
+      currentUser.avatar = tempProfileAvatar;
+      currentUser.banner = tempProfileBanner;
+      currentUser.bannerGradient = tempBannerGradient;
+
+      const idx = users.findIndex(u => u.username === currentUser.username);
+      if (idx !== -1) users[idx] = currentUser;
+
+      try {
+        saveUsersToStorage();
+        closeModal('editProfileModal');
+        renderProfile();
+        renderAuthArea();
+        showToast('บันทึกโปรไฟล์เรียบร้อยแล้ว!', 'success');
+      } catch (err) {
+        showToast('พื้นที่ LocalStorage เต็ม กรุณาเลือกรูปขนาดเล็กลง', 'error');
+      }
+    }
+
+    // ---------- SETTINGS ----------
+    function openSettingsModal() { openModal('settingsModal'); }
+    function setTheme(theme) { settings.theme = theme; saveAndApplySettings(); }
+    function setLanguage(lang) {
+      settings.lang = lang;
+      saveAndApplySettings();
+      renderAuthArea();
+      renderCategoryFilters();
+      renderMangaGrid();
+    }
+    function setFontSize(size) { settings.fontSize = size; saveAndApplySettings(); }
+    function toggleAnimations() { settings.animations = !settings.animations; saveAndApplySettings(); }
+
+    function saveAndApplySettings() {
+      localStorage.setItem(KEYS.SETTINGS, JSON.stringify(settings));
+      applySettings();
+    }
+
+    function applySettings() {
+      document.documentElement.setAttribute('data-theme', settings.theme);
+      document.documentElement.classList.remove('font-sm', 'font-md', 'font-lg');
+      document.documentElement.classList.add(`font-${settings.fontSize}`);
+      document.body.classList.toggle('no-anim', !settings.animations);
+
+      const toggleBtn = document.getElementById('animToggleBtn');
+      if (toggleBtn) {
+        toggleBtn.classList.toggle('justify-end', settings.animations);
+        toggleBtn.classList.toggle('justify-start', !settings.animations);
+      }
+
+      const dict = I18N[settings.lang] || I18N.th;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) el.setAttribute('placeholder', dict[key]);
+      });
+      updateCategorySelectLabels();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initData();
+      renderAuthArea();
+      renderCategoryFilters();
+      renderMangaGrid();
+    });
+  </script>
+</body>
+</html>
